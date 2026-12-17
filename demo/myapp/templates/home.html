@@ -5,8 +5,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Acasă - Comunitatea TW</title>
+    <meta name="theme-color" content="#2b3643" />
     <link rel="stylesheet" href="{% static 'CSS/home_style.css' %}" />
     <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}" />
+    <link rel="stylesheet" href="{% static 'CSS/posts.css' %}" />
   </head>
   <body>
     <header>
@@ -50,37 +52,68 @@
           </p>
           <a href="{% url 'chatbot' %}" class="btn">Vezi mai mult</a>
         </div>
+      </section>
 
+      <section class="carousel-section">
         <div class="carousel-container">
           <div class="carousel-view">
             <img
               id="carousel-image"
               src="{% static 'MEDIA/universitate.jpg' %}"
+              data-images="{% static 'MEDIA/universitate.jpg' %},{% static 'MEDIA/ubb.jpg' %}"
               alt="Universitate"
+              width="860"
+              height="376"
+              fetchpriority="high"
             />
           </div>
         </div>
       </section>
 
-      <section class="reviews-section">
-        <h2>Reviews</h2>
-        <ul>
-          {% for review in reviews %}
-          <li>
-            <p><strong>{{ review.email }}</strong> ({{ review.date }})</p>
-            <p>Rating: {{ review.rating }}</p>
-            <p>{{ review.comment }}</p>
-            <a href="{% url 'update_review' review.id %}">Update</a>
-            <a href="{% url 'delete_review' review.id %}">Delete</a>
-          </li>
+      <div class="content-grid">
+        <section class="posts-section">
+          <h2>Posts</h2>
+          {% for post in posts %}
+          <article class="post-card">
+            <h3 class="post-title">{{ post.title }}</h3>
+            <p class="post-date">Posted on {{ post.post_date }}</p>
+            {% if post.image %}
+            <img
+              src="{{ post.image.url }}"
+              alt="{{ post.title }}"
+              class="img-small"
+            />
+            {% endif %}
+            <p class="post-paragraph">{{ post.paragraph }}</p>
+            <a href="{% url 'post_detail' post.id %}" class="btn-detail"
+              >Detalii</a
+            >
+          </article>
           {% empty %}
-          <li>
-            <p>No reviews yet.</p>
-          </li>
+          <p>No posts yet.</p>
           {% endfor %}
-        </ul>
-        <a href="{% url 'submit_review' %}" class="btn">Leave a Review</a>
-      </section>
+        </section>
+
+        <section class="reviews-section">
+          <h2>Reviews</h2>
+          <ul>
+            {% for review in reviews %}
+            <li>
+              <p><strong>{{ review.email }}</strong> ({{ review.date }})</p>
+              <p>Rating: {{ review.rating }}</p>
+              <p>{{ review.comment }}</p>
+              <a href="{% url 'update_review' review.id %}">Update</a>
+              <a href="{% url 'delete_review' review.id %}">Delete</a>
+            </li>
+            {% empty %}
+            <li>
+              <p>No reviews yet.</p>
+            </li>
+            {% endfor %}
+          </ul>
+          <a href="{% url 'submit_review' %}" class="btn">Leave a Review</a>
+        </section>
+      </div>
     </main>
 
     <footer>
@@ -99,7 +132,6 @@
     </footer>
 
     <script src="{% static 'JS/cursor.js' %}"></script>
-    <script src="{% static 'JS/animatie.js' %}"></script>
     <script type="module" src="{% static 'JS/galerie.js' %}"></script>
   </body>
 </html>

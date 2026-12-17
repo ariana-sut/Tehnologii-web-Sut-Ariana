@@ -18,3 +18,14 @@ class Review(models.Model):
 
     def __str__(self):
         return f"{self.email} ({self.rating}/5)"
+
+
+class Post(models.Model):
+    title = models.CharField(max_length=200)
+    post_date = models.DateField()
+    image = models.ImageField(upload_to="posts/", blank=True, null=True)
+    paragraph = models.TextField(max_length=2000)
+    more_details_for_the_dedicated_page = models.TextField(max_length=1000, default=" ")
+
+    def __str__(self):
+        return self.title
