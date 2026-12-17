@@ -1,0 +1,50 @@
+.post-detail-card {
+  max-width: 820px;
+  margin: 2rem auto;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: #fff;
+}
+
+.post-detail-card h1 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.post-detail-meta {
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.post-detail-image {
+  max-width: 100%;
+  max-height: 450px;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 1.25rem 0;
+  border-radius: 8px;
+}
+
+.post-detail-paragraph {
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+
+.post-detail-extra {
+  padding: 14px 16px;
+  border-left: 4px solid #333;
+  background-color: #f7f7f7;
+  border-radius: 4px;
+  margin: 1.25rem 0;
+  line-height: 1.6;
+}
+
+.back-to-posts {
+  display: inline-block;
+  margin-top: 1rem;
+  text-decoration: none;
+  font-weight: 600;
+}

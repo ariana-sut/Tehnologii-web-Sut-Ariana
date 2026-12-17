@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ post.title }}</title>
+    <link rel="stylesheet" href="{% static 'CSS/home_style.css' %}" />
+    <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}" />
+    <link rel="stylesheet" href="{% static 'CSS/posts.css' %}" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1>Comunitatea de Tehnologii Web 2025</h1>
+        <nav>
+          <a href="{% url 'home' %}">Acasă</a>
+          <a href="{% url 'universities' %}">Universități</a>
+          <a href="{% url 'chatbot' %}">ChatBot</a>
+          <a href="{% url 'login' %}">Logout</a>
+          <a href="{% url 'meals_page' %}">Meals</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <article>
+        <h1>{{ post.title }}</h1>
+        <p id="post-date">Posted on {{ post.post_date }}</p>
+        {% if post.image %}
+        <img
+          src="{{ post.image.url }}"
+          alt="{{ post.title }}"
+          class="img-small"
+        />
+        {% endif %}
+        <p>{{ post.paragraph }}</p>
+        <p>{{ post.more_details_for_the_dedicated_page }}</p>
+        <a href="{% url 'home' %}">Înapoi la postări</a>
+      </article>
+    </main>
+  </body>
+</html>

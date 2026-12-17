@@ -4,13 +4,17 @@ cursor.id = "cursor";
 document.body.appendChild(cursor);
 let hue = 0;
 document.addEventListener("mousemove", (e) => {
-    cursor.style.left = `${e.clientX}px`;
-    cursor.style.top = `${e.clientY}px`;
+  cursor.style.left = `${e.clientX}px`;
+  cursor.style.top = `${e.clientY}px`;
+  cursor.classList.add("is-visible");
 });
+document.addEventListener("mouseleave", () =>
+  cursor.classList.remove("is-visible"),
+);
 function animateColor() {
-    hue = (hue + 1) % 360;
-    cursor.style.backgroundColor = `hsl(${hue}, 100%, 50%)`;
-    cursor.style.boxShadow = `0 0 15px hsl(${hue}, 100%, 50%)`;
-    requestAnimationFrame(animateColor);
+  hue = (hue + 1) % 360;
+  cursor.style.backgroundColor = `hsl(${hue}, 100%, 50%)`;
+  cursor.style.boxShadow = `0 0 15px hsl(${hue}, 100%, 50%)`;
+  requestAnimationFrame(animateColor);
 }
 animateColor();
